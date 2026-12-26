@@ -7,9 +7,6 @@ class Solution {
                 break;
             }
         }
-        if (i == n) {
-            return true;
-        }
         int start = i + 1;
 
         for (int j = 1; j < n; j++) {
