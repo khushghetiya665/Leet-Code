@@ -1,21 +1,16 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        if (nums.length == 1) {
-            return nums[0];
-        }
-        Arrays.sort(nums);
-        int count = 1, ans = 0;
-        for (int i = 1; i < nums.length; i++) {
-            if (nums[i - 1] == nums[i]) {
+        int count = 0, candidate = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (count == 0) {
+                candidate = nums[i];
+            }
+            if (nums[i] == candidate) {
                 count++;
             } else {
-                count = 1;
-            }
-            if (count > nums.length / 2) {
-                ans = nums[i];
-                break;
+                count--;
             }
         }
-        return ans;
+        return candidate;
     }
 }
